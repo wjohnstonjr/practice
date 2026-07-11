@@ -35,6 +35,8 @@ SET default_table_access_method = heap;
 DROP TABLE IF exists practice.customer;
 DROP TABLE IF exists practice.address;
 
+CREATE EXTENSION IF NOT EXISTS postgis
+
 --
 -- TOC entry 223 (class 1259 OID 17030)
 -- Name: address; Type: TABLE; Schema: practice; Owner: tnp
@@ -42,10 +44,11 @@ DROP TABLE IF exists practice.address;
 
 CREATE TABLE practice.address (
     id integer NOT NULL,
-    street character varying(255),
-    city character varying(255),
-    state character varying(255),
-    zip character varying(255)
+    street text,
+    city text,
+    state text,
+    zip text,
+    coordinates public.geometry(point, 4326);
 );
 
 
@@ -73,8 +76,8 @@ ALTER TABLE practice.address ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 CREATE TABLE practice.customer (
     id integer NOT NULL,
-    first_name character varying(255),
-    last_name character varying(255),
+    first_name text,
+    last_name text,
     address_id integer
 );
 

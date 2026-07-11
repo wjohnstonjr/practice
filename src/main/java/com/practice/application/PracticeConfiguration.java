@@ -1,5 +1,6 @@
 package com.practice.application;
 
+import org.n52.jackson.datatype.jts.JtsModule;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -36,6 +37,11 @@ public class PracticeConfiguration extends WebFluxConfigurerComposite {
                 .allowedMethods("*")
                 .allowedHeaders("*")
                 .allowCredentials(true);
+    }
+    
+    @Bean
+    public JtsModule jtsModule() {
+        return new JtsModule();
     }
 }
 

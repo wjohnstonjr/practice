@@ -11,6 +11,9 @@ import static org.mockito.Mockito.verify;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Point;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringBootConfiguration;
@@ -49,10 +52,13 @@ class PracticeUnitTests {
 		/*
 		 * REST testing
 		 */
+        GeometryFactory geometryFactory = new GeometryFactory();
+        Point point = geometryFactory.createPoint(new Coordinate(-74.34, 41.12));
 		assertNotNull(customerRestController);
 		assertNotNull(addressRestController);
 		List<Customer> customers = customerRestController.getCustomers().collectList().block();
 		Address address = new Address("123 Main Street", "Big City", "New State", "12345");
+		address.setCoordinates(point);
 		Address createdAddress = addressRestController.createAddress(address).block();
 		address.setId(createdAddress.getId());
 		assertEquals(address, createdAddress);

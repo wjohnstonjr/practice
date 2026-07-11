@@ -1,5 +1,7 @@
 package com.practice.model;
 
+import org.locationtech.jts.geom.Point;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -14,7 +16,8 @@ public class Address {
 	private String city;
 	private String state;
 	private String zip;
-
+	private Point coordinates;
+	
 	protected Address() {
 	}
 

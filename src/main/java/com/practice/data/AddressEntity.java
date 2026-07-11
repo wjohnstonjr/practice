@@ -1,7 +1,9 @@
 package com.practice.data;
 
+import org.locationtech.jts.geom.Point;
 import org.springframework.data.relational.core.mapping.Table;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -25,6 +27,9 @@ public class AddressEntity {
 	private String city;
 	private String state;
 	private String zip;
+	
+	@Column(columnDefinition = "geometry(Point,4326)")
+	private Point coordinates;
 
 	protected AddressEntity() {
 	}

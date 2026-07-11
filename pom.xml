@@ -33,6 +33,7 @@
 	    <mapstruct.version>1.6.3</mapstruct.version>
 	    <protobuf-java.version>4.33.4</protobuf-java.version>
 	    <spring-grpc.version>1.0.2</spring-grpc.version>
+	    <jackson.jts.version>3.0.4</jackson.jts.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -56,6 +57,20 @@
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+		    <groupId>org.hibernate.orm</groupId>
+		    <artifactId>hibernate-spatial</artifactId>
+		</dependency>
+        <dependency>
+            <groupId>org.n52.jackson</groupId>
+            <artifactId>jackson-datatype-jts</artifactId>
+            <version>${jackson.jts.version}</version>
+        </dependency>
+		<dependency>
+		    <groupId>io.github.loongzh</groupId>
+		    <artifactId>r2dbc-postgresql-codec-postgis</artifactId>
+		    <version>0.0.4</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
