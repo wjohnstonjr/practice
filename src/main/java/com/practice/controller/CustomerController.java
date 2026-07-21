@@ -1,11 +1,13 @@
 package com.practice.controller;
 
+import org.locationtech.jts.geom.Point;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import com.practice.data.AddressEntity;
 import com.practice.model.Address;
 import com.practice.model.AddressMapper;
 import com.practice.model.Customer;
@@ -19,6 +21,9 @@ import reactor.core.publisher.Mono;
 public class CustomerController {
 	@Autowired
 	private CustomerDatabaseController customerDatabaseController;
+	
+	@Autowired
+	private GeoCoding geoCoding;
 
 	@Transactional
 	public Mono<Customer> getCustomer(@PathVariable Long id) {
@@ -59,14 +64,18 @@ public class CustomerController {
 		return customerDatabaseController.getAddress(id).map(entity -> AddressMapper.INSTANCE.entityToDto(entity));
 	}
 
+	private Address setLocation(Address address) {
+		address.setCoordinates(geoCoding.getLocation(address));
+		return address;
+	}
 	@Transactional
 	public Mono<Address> createAddress(@RequestBody Address address) {
-		return customerDatabaseController.createAddress(AddressMapper.INSTANCE.dtoToEntity(address)).map(entity -> AddressMapper.INSTANCE.entityToDto(entity));
+		return customerDatabaseController.createAddress(AddressMapper.INSTANCE.dtoToEntity(setLocation(address))).map(entity -> AddressMapper.INSTANCE.entityToDto(entity));
 	}
 
 	@Transactional
 	public Mono<Address> updateAddress(@RequestBody Address address) {
-		return customerDatabaseController.updateAddress(AddressMapper.INSTANCE.dtoToEntity(address)).map(entity -> AddressMapper.INSTANCE.entityToDto(entity));
+		return customerDatabaseController.updateAddress(AddressMapper.INSTANCE.dtoToEntity(setLocation(address))).map(entity -> AddressMapper.INSTANCE.entityToDto(entity));
 	}
 
 	@Transactional

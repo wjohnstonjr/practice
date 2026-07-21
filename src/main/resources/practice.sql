@@ -48,7 +48,7 @@ CREATE TABLE practice.address (
     city text,
     state text,
     zip text,
-    coordinates public.geometry(point, 4326);
+    coordinates public.geometry(point, 4326) DEFAULT ST_SetSRID(ST_MakePoint(0, 0), 4326);
 );
 
 
