@@ -1,13 +1,11 @@
 package com.practice.controller;
 
-import org.locationtech.jts.geom.Point;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import com.practice.data.AddressEntity;
 import com.practice.model.Address;
 import com.practice.model.AddressMapper;
 import com.practice.model.Customer;
@@ -23,7 +21,7 @@ public class CustomerController {
 	private CustomerDatabaseController customerDatabaseController;
 	
 	@Autowired
-	private GeoCoding geoCoding;
+	private LocationService locationService;
 
 	@Transactional
 	public Mono<Customer> getCustomer(@PathVariable Long id) {
@@ -65,7 +63,7 @@ public class CustomerController {
 	}
 
 	private Address setLocation(Address address) {
-		address.setCoordinates(geoCoding.getLocation(address));
+		address.setCoordinates(locationService.getLocation(address));
 		return address;
 	}
 	@Transactional
